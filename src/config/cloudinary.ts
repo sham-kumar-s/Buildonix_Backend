@@ -1,3 +1,7 @@
+// Cloudinary configuration (disabled - not needed for this simplified backend)
+// Uncomment and add CLOUDINARY_* env vars if you need image hosting
+
+/*
 import { v2 as cloudinary } from "cloudinary";
 import { env } from "./env";
 
@@ -11,3 +15,7 @@ if (env.CLOUDINARY_CLOUD_NAME) {
 }
 
 export { cloudinary };
+*/
+
+// Stub for now
+export const cloudinary = {} as any;

@@ -20,10 +20,25 @@ export function createApp() {
   app.use(express.json({ limit: "2mb" }));
   app.use(express.urlencoded({ extended: true }));
   app.use(morgan(env.NODE_ENV === "development" ? "dev" : "combined"));
-  app.use(env.API_PREFIX, apiLimiter);
 
   app.get("/health", (_req, res) => res.json({ ok: true, uptime: process.uptime() }));
-  app.use(env.API_PREFIX, router);
+  
+  // API Documentation at /api
+  app.get("/api", (_req, res) => res.json({
+    message: "Industrial Platform API",
+    version: "1.0.0",
+    endpoints: {
+      auth: "/api/auth",
+      feedbacks: "/api/feedbacks",
+      enquiries: "/api/enquiries",
+      clients: "/api/clients",
+      shareRequirements: "/api/shareRequirements"
+    }
+  }));
+  
+  // Apply rate limiter only to /api routes
+  app.use("/api", apiLimiter);
+  app.use("/api", router);
 
   app.use(notFound);
   app.use(errorHandler);

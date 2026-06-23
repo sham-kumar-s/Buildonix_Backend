@@ -6,7 +6,7 @@ import { logger } from "./utils/logger";
 async function bootstrap() {
   await connectDB();
   const app = createApp();
-  app.listen(env.PORT, () => logger.info(`API running on http://localhost:${env.PORT}${env.API_PREFIX}`));
+  app.listen(env.PORT, () => logger.info(`API running on http://localhost:${env.PORT}`));
 }
 
 bootstrap().catch((err) => {
